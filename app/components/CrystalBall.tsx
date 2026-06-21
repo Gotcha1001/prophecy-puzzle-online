@@ -1,20 +1,20 @@
+// app/components/CrystalBall.tsx
 "use client";
 import { motion } from "framer-motion";
-
+ 
 interface CrystalBallProps {
   glowing?: boolean;
   size?: "sm" | "md" | "lg";
 }
-
+ 
 const sizes = {
   sm: "w-24 h-24",
   md: "w-40 h-40",
   lg: "w-56 h-56",
 };
-
+ 
 // Deterministic star positions — no Math.random() during render (causes hydration
-// mismatches) and no useEffect+setState (causes cascading renders). These are
-// decorative sparkles; exact coords don't matter, only that they look scattered.
+// mismatches) and no useEffect+setState (causes cascading renders).
 const STAR_POSITIONS = [
   { top: 25, left: 30 },
   { top: 55, left: 65 },
@@ -25,7 +25,7 @@ const STAR_POSITIONS = [
   { top: 75, left: 60 },
   { top: 45, left: 48 },
 ];
-
+ 
 export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) {
   return (
     <motion.div
@@ -33,7 +33,6 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
       transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       className={`${sizes[size]} relative`}
     >
-      {/* Outer glow */}
       {glowing && (
         <div
           className="absolute inset-0 rounded-full opacity-60"
@@ -45,10 +44,8 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
           }}
         />
       )}
-
-      {/* Ball */}
+ 
       <div className={`${sizes[size]} rounded-full crystal-ball relative overflow-hidden`}>
-        {/* Inner light */}
         <div
           className="absolute w-1/3 h-1/3 rounded-full top-[20%] left-[25%]"
           style={{
@@ -56,8 +53,7 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
               "radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(200,150,255,0.4) 50%, transparent 100%)",
           }}
         />
-
-        {/* Mist swirls */}
+ 
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
@@ -67,8 +63,7 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
               "conic-gradient(from 0deg, transparent 30%, rgba(200,150,255,0.5) 50%, transparent 70%)",
           }}
         />
-
-        {/* Inner orb particles */}
+ 
         {glowing && (
           <>
             {[...Array(5)].map((_, i) => (
@@ -80,19 +75,13 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
                   y: [0, Math.cos((i * 72 * Math.PI) / 180) * 30],
                   opacity: [0, 1, 0],
                 }}
-                transition={{
-                  duration: 2,
-                  delay: i * 0.4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                transition={{ duration: 2, delay: i * 0.4, repeat: Infinity, ease: "easeInOut" }}
                 style={{ top: "50%", left: "50%" }}
               />
             ))}
           </>
         )}
-
-        {/* Stars inside — deterministic positions, safe for SSR */}
+ 
         {STAR_POSITIONS.map((pos, i) => (
           <motion.div
             key={i}
@@ -103,8 +92,7 @@ export function CrystalBall({ glowing = false, size = "md" }: CrystalBallProps) 
           />
         ))}
       </div>
-
-      {/* Stand reflection */}
+ 
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-3 rounded-full"
         style={{ background: "rgba(139,63,240,0.3)", filter: "blur(4px)" }}

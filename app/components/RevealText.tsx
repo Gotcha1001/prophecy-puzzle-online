@@ -1,17 +1,18 @@
+// app/components/RevealText.tsx
 "use client";
 import { useEffect, useState } from "react";
-
+ 
 interface RevealTextProps {
   text: string;
   speed?: number;
   className?: string;
   onComplete?: () => void;
 }
-
+ 
 export function RevealText({ text, speed = 18, className, onComplete }: RevealTextProps) {
   const [displayed, setDisplayed] = useState("");
   const [done, setDone] = useState(false);
-
+ 
   useEffect(() => {
     setDisplayed("");
     setDone(false);
@@ -28,7 +29,7 @@ export function RevealText({ text, speed = 18, className, onComplete }: RevealTe
     }, speed);
     return () => clearInterval(interval);
   }, [text, speed, onComplete]);
-
+ 
   return (
     <span className={className}>
       {displayed}
@@ -38,3 +39,4 @@ export function RevealText({ text, speed = 18, className, onComplete }: RevealTe
     </span>
   );
 }
+ 

@@ -8,7 +8,9 @@
  * @module
  */
 
-import type * as sessions from "../sessions.js";
+import type * as match from "../match.js";
+import type * as puzzles from "../puzzles.js";
+import type * as rooms from "../rooms.js";
 import type * as users from "../users.js";
 
 import type {
@@ -18,7 +20,9 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  sessions: typeof sessions;
+  match: typeof match;
+  puzzles: typeof puzzles;
+  rooms: typeof rooms;
   users: typeof users;
 }>;
 

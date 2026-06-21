@@ -1,11 +1,10 @@
+// app/page.tsx
 "use client";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { SignInButton, SignUpButton, useUser } from "@clerk/nextjs";
-import { redirect } from "next/navigation";
-
-import { Sparkles, BookOpen, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
+
+import { Puzzle, ScrollText, ArrowRight } from "lucide-react";
 import { StarsBackground } from "./components/StarsBackground";
 import { CrystalBall } from "./components/CrystalBall";
 
@@ -47,16 +46,17 @@ export default function LandingPage() {
             ✦ Welcome, Seeker ✦
           </p>
           <h1 className="font-serif text-5xl md:text-7xl font-bold glow-text text-white leading-tight mb-4">
-            Wizardry
+            Prophecy
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-purple-400">
-              Insights
+              Puzzle
             </span>
           </h1>
           <div className="mystical-divider max-w-xs mx-auto my-4" />
           <p className="text-purple-200/80 font-body text-lg leading-relaxed max-w-xl mx-auto">
-            Step beyond the veil. Ancient wisdom, celestial readings, and the
-            whisper of your destiny await within these sacred walls.
+            Every clue arrives as a mystical reading. Answer truly, and the next
+            reading in the chain unlocks — riddle by riddle, until your fate
+            reveals itself in full.
           </p>
         </motion.div>
 
@@ -68,9 +68,9 @@ export default function LandingPage() {
           className="flex flex-wrap justify-center gap-3"
         >
           {[
-            { icon: BookOpen, text: "Mystic Readings" },
-            { icon: Sparkles, text: "Fortune Tellings" },
-            { icon: ArrowRight, text: "Guided by Colour" },
+            { icon: Puzzle, text: "Riddle Chains" },
+            { icon: ScrollText, text: "Mystical Readings" },
+            { icon: ArrowRight, text: "Unlock as You Solve" },
           ].map(({ icon: Icon, text }) => (
             <div
               key={text}
@@ -91,7 +91,7 @@ export default function LandingPage() {
         >
           <SignUpButton mode="modal">
             <button className="btn-mystical px-8 py-4 rounded-xl font-serif text-base font-semibold tracking-wide">
-              ✦ Begin Your Journey
+              ✦ Begin the First Riddle
             </button>
           </SignUpButton>
           <SignInButton mode="modal">
@@ -108,7 +108,7 @@ export default function LandingPage() {
           transition={{ delay: 1.4, duration: 1 }}
           className="text-purple-600 text-xs font-body italic"
         >
-          The stars speak to those who dare to listen
+          To answer truly is to see clearly
         </motion.p>
       </div>
     </main>
