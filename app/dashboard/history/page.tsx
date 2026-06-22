@@ -374,7 +374,7 @@ export default function HistoryPage() {
                 transition={{ delay: i * 0.06 }}
                 className="mystical-card rounded-xl border border-purple-800/20 overflow-hidden"
               >
-                <button
+                <div
                   className="w-full p-4 flex items-center gap-4 text-left hover:bg-purple-900/20 transition-colors"
                   onClick={() => setExpandedId(isExpanded ? null : entry._id)}
                 >
@@ -440,7 +440,7 @@ export default function HistoryPage() {
                   ) : (
                     <ChevronDown className="w-4 h-4 text-purple-400 shrink-0" />
                   )}
-                </button>
+                </div>
 
                 <AnimatePresence>
                   {isExpanded && (
